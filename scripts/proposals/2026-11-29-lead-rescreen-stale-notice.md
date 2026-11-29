@@ -29,7 +29,7 @@ the result instead, matching the ST-1 proposal (2026-11-26) for `/screen`.
 -    audit(db, session.operator_name, "system.rescreen_all", org_id=session.org_id)
 +    breached = [d for d in staleness_report(db) if d["breach"]]
 +    audit(db, session.operator_name, "system.rescreen_all", org_id=session.org_id,
-+          details={"stale_lists": [
++          detail={"stale_lists": [
 +              {"key": d["key"], "hours_since_refresh": d["hours_since_refresh"]} for d in breached]})
  
      try:
@@ -43,7 +43,7 @@ the result instead, matching the ST-1 proposal (2026-11-26) for `/screen`.
 +                    " made since the last refresh are not covered. Refresh the lists, then re-screen.")
 ```
 
-Check the `audit()` signature for the details keyword before applying (it is called positionally elsewhere).
+`db.audit` takes `detail=` (db.py:1835-1841), checked 2026-11-29.
 If the bundle helper `lists_stale()` from the 2026-11-27 DS1 proposal lands first, use it instead of
 `staleness_report` here, so onboarding, web `/screen`, mobile `/screen` and rescreen share one definition.
 
