@@ -1,0 +1,24 @@
+start -> 303 state cookie set: True | uaepass_states rows: 1
+== callback variants
+ 303 no cookie, valid state                         /login 
+ 303 cookie != state                                /login 
+ 303 cookie == state but unknown to DB              /login 
+ 303 empty state                                    /login 
+ 303 no params                                      /login 
+== valid state: first use, then replay
+ 303 valid cookie+state, stubbed exchange fails     /login exchange_calls=1
+ 303 REPLAY same state                              /login exchange_calls=1
+== expiry
+ 303 EXPIRED state                                  /login exchange_calls=1
+== odd inputs
+ EXC huge state (1MB): InvalidURL URL component 'query' too long
+ EXC huge code (1MB): InvalidURL URL component 'query' too long
+ 303 CRLF in state                                  /login | Set-Cookie sessions: False
+ 303 error param from IdP                           /login | Set-Cookie sessions: False
+ 303 unicode state                                  /login | Set-Cookie sessions: False
+== sessions minted by any probe: 0
+== customer-flow callback without session:
+ 303 GET /customers/1/uaepass/callback (anon)       /login 
+== uaepass off when creds unset
+ 404 start with no creds                             
+ 404 callback with no creds                          
