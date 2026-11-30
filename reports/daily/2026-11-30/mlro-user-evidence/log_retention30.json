@@ -1,0 +1,102 @@
+[
+ {
+  "step": "register org",
+  "status": "worked",
+  "detail": "status=200 verify_link_on_page=True"
+ },
+ {
+  "step": "verify email",
+  "status": "info",
+  "detail": "status=303 loc=/mfa/setup"
+ },
+ {
+  "step": "mfa setup page",
+  "status": "info",
+  "detail": "status=200 loc=None"
+ },
+ {
+  "step": "mfa enrol",
+  "status": "worked",
+  "detail": "status=200"
+ },
+ {
+  "step": "save goAML profile",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add officer",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add 2nd MLRO",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "operators listed with Rename",
+  "status": "info",
+  "detail": "ids=['1', '2', '3']"
+ },
+ {
+  "step": "exit reason used",
+  "status": "info",
+  "detail": "customer_request"
+ },
+ {
+  "step": "retention after onboard",
+  "status": "info",
+  "detail": "('active', None, '2036-11-30')"
+ },
+ {
+  "step": "customer page mentions retention (open)",
+  "status": "info",
+  "detail": "['ved Other Note (optional) Confirm closure Records retained until 2036-11-30 . Retained for 10 years (firm policy, which exceeds the statutory mini']"
+ },
+ {
+  "step": "close",
+  "status": "info",
+  "detail": "303 ['Relationship closed. Records retained until 2036-11-30.']"
+ },
+ {
+  "step": "retention after close",
+  "status": "info",
+  "detail": "('closed', '2026-11-30', '2036-11-30')"
+ },
+ {
+  "step": "customer page mentions retention (closed)",
+  "status": "info",
+  "detail": "[' on 2026-11-30 \u00b7 Reason: Customer request Records retained until 2036-11-30 . Retained for 10 years (firm policy, which exceeds the statutory mini', \"son': 'customer_request', 'note': 'Client left', 'retention_until': '2036-11-30'} 2026-11-30 01:41 Layla MLRO risk.assess \u2014 {'rating': 'low', 'score'\"]"
+ },
+ {
+  "step": "reactivate",
+  "status": "info",
+  "detail": "303 ['Customer reactivated.']"
+ },
+ {
+  "step": "retention after reactivate",
+  "status": "info",
+  "detail": "('active', None, '2036-11-30')"
+ },
+ {
+  "step": "close again",
+  "status": "info",
+  "detail": "303 ['Relationship closed. Records retained until 2036-11-30.']"
+ },
+ {
+  "step": "retention after second close",
+  "status": "info",
+  "detail": "('closed', '2026-11-30', '2036-11-30')"
+ },
+ {
+  "step": "csv has retention column",
+  "status": "info",
+  "detail": "False header=reference,full_name,customer_type,sector,status,rating,risk_score,open_alerts,last_screened,review_overdue\r"
+ },
+ {
+  "step": "evidence pack mentions retention",
+  "status": "info",
+  "detail": "200 ['us closed Relationship closed 2026-11-30 (customer_request) Retention until 2036-11-30 Beneficial ownership No beneficial owners recorded. Risk assessment LOW \u2014 score 5 Risk scoring factors', \", 'exit_reason': 'customer_request', 'note': 'Left again', 'retention_until': '2036-11-30'} 2026-11-30 01:41:18 Layla MLRO customer.reactivated {'reason': 'Client returned', 'retention_unti\"]"
+ }
+]
