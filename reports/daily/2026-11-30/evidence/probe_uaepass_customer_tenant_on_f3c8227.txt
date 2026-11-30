@@ -1,0 +1,19 @@
+customers: alpha 1 bravo 2
+== start
+ 303 anon start (alpha cust)                                    -> /login
+ 303 ALPHA operator starts BRAVO's customer (cross-tenant)      -> /customers
+   states created by cross-tenant start: 0
+ 303 ALPHA operator starts nonexistent customer 99999           -> /customers
+ 303 ALPHA starts own customer                                  -> https://stg-id.uaepass.ae/idshub/authorize?response_type=code&client_id=sandbox_stage&scop
+== callback
+ 303 BRAVO operator replays ALPHA's state on BRAVO's customer   -> /customers/2
+   verifications written for bravo customer: 0 | exchange calls: 0
+ 303 ALPHA operator uses own state on BRAVO's customer id       -> /customers/2
+   verifications written for bravo customer: 0 | exchange calls: 0
+ 303 ALPHA operator, correct customer (control)                 -> /customers/1
+   alpha verifications: 1 | org_id on row: [(1,)]
+ 303 REPLAY of the consumed state                               -> /customers/1
+   alpha verifications after replay: 1
+== operator-SSO state reused on the customer callback (purpose confusion)
+ 303 operator_sso state on customer callback                    -> /customers/1
+   new verifications: 0
