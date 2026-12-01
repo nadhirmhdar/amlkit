@@ -1,0 +1,15 @@
+# lead checks 2026-12-01, master f3c8227121fbec1d4c3860c63b4a383a4656f975
+# scratch venv Python 3.11.18, requirements.txt + requirements-dev.txt, PATH=/usr/local/bin:/usr/bin:/bin PYTHONPATH=.
+$ python repro_lead/rx1_future_txn_mobile_http_2026_12_01.py
+status_before_txn=closed http=200 body={"transaction_id":1,"triggered_rules":[]}
+retention_until before=2036-12-01 after=2109-01-01
+rx1_mobile exit=0
+$ python repro_skeptic/future_txn_retention.py   (from routine/2026-12-01-skeptic)
+retention_until after 2099-01-01 txn: 2109-01-01
+exit=0
+rt4_csv_no_retention_2026_11_30.py exit=0
+rs1_rescreen_on_stale_lists_2026_11_29.py exit=0
+ds1_partial_stale_gate_2026_11_27.py exit=0
+f1_disposition_race_2026_11_24.py exit=0
+f2_onboard_commit_before_screen_2026_11_25.py exit=0
+st1_adhoc_screen_on_stale_lists_2026_11_26.py exit=0
