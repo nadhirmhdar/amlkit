@@ -1,0 +1,7 @@
+ /auth/uaepass/start                            [303, 303, 303, 303, 303, 303, 303, 303, 303, 303, 429, 429, 429, 429]  first 429 at request #11
+ /auth/uaepass/callback                         [303, 303, 303, 303, 303, 303, 303, 303, 303, 303, 429, 429, 429, 429]  first 429 at request #11
+ /customers/1/uaepass/start                     [303, 303, 303, 303, 303, 303, 303, 303, 303, 303, 429, 429, 429, 429]  first 429 at request #11
+ /customers/1/uaepass/callback                  [303, 303, 303, 303, 303, 303, 303, 303, 303, 303, 429, 429, 429, 429]  first 429 at request #11
+== X-Forwarded-For rotation (does a spoofed header give each request a fresh bucket?)
+ callback, rotating X-Forwarded-For             [303, 303, 303, 303, 303, 303, 303, 303, 303, 303, 429, 429, 429, 429]  first 429 at #11  | AMLKIT_BEHIND_PROXY=None
+ same with AMLKIT_BEHIND_PROXY=1 set at runtime [303, 303, 303, 303, 303, 303, 303, 303, 303, 303, 303, 303, 303, 303]  first 429 at #none  (env may only be read at import time)
