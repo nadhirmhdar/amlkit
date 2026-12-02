@@ -1,0 +1,23 @@
+== assurance level on first email link
+ 303 SOP1 email=analyst (must NOT link)                         -> /login                 session_minted=0
+   uuid linked after SOP1: [(None,)]
+ 303 missing userType email=analyst (must NOT link)             -> /login                 session_minted=0
+ 303 SOP2 email=analyst (links)                                 -> /                      session_minted=1
+   uuid linked after SOP2: [('u-new',)]
+== operator state
+ 303 SOP3 email=unverified@ (must NOT link)                     -> /login                 session_minted=0
+ 303 SOP3 email=inactive@ (must NOT link)                       -> /login                 session_minted=0
+ 303 SOP3 email case variant of MixedCase@Alpha.ae              -> /                      session_minted=1
+== identity edge cases
+ 303 already-linked operator, DIFFERENT uuid, SOP3 (must NOT relink) -> /login                 session_minted=0
+   linked@ uuid still: [('uuid-linked',)]
+ 303 stored uuid matches, SOP1 (uuid path ignores assurance)    -> /                      session_minted=1
+ 303 no uuid in profile, SOP3 email=analyst                     -> /login                 session_minted=0
+ 303 no email, unknown uuid                                     -> /login                 session_minted=0
+== password-locked operator (8 wrong passwords) vs SSO
+ 303 linked analyst, account locked_until in future (must refuse) -> /login                 session_minted=0
+== MLRO + MFA
+ 303 SOP3 email=mlro@alpha.ae (links the MLRO)                  -> /mfa/setup             session_minted=1
+   MLRO session then GET /customers -> 303 /login (expect redirect to /mfa/verify or /mfa/setup)
+   mfa_verified on newest session: [(0,)]
+== audit rows for SSO: [('operator.login', 4), ('operator.sso_refused_locked', 1)]
