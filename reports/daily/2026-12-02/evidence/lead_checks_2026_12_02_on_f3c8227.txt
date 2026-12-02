@@ -1,0 +1,22 @@
+lead checks 2026-12-02, worktree at origin/master f3c8227121fbec1d4c3860c63b4a383a4656f975
+scratch venv Python 3.11.18, requirements.txt + requirements-dev.txt; PATH=/usr/local/bin:/usr/bin:/bin PYTHONPATH=.
+
+$ python repro_lead/rx1_kyt_future_date_evades_structuring_2026_12_02.py
+threshold 55000.0 window_days 7 min_count 2
+A_correct third occurred_at: 2026-12-02T03:41:26+00:00 rules per txn: [[], [], ['structuring']]
+B_2099 third occurred_at: 2099-12-02T03:41:26+00:00 rules per txn: [[], [], []]
+structuring on A (correct date)=True  on B (2099 typo)=False
+exit=0
+
+carried repros:
+ds1_partial_stale_gate_2026_11_27.py exit=0
+f1_disposition_race_2026_11_24.py exit=0
+f2_onboard_commit_before_screen_2026_11_25.py exit=0
+rs1_rescreen_on_stale_lists_2026_11_29.py exit=0
+rt4_csv_no_retention_2026_11_30.py exit=0
+rx1_future_txn_mobile_http_2026_12_01.py exit=0
+st1_adhoc_screen_on_stale_lists_2026_11_26.py exit=0
+
+RX6 code check:
+amlkit/api/mobile.py:784-786  class CloseRelationshipRequest: reason: str; note: str
+amlkit/api/routers/customers.py:557  exit_reason: Annotated[str, Form()] = ""
