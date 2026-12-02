@@ -1,0 +1,127 @@
+[
+ {
+  "step": "register org",
+  "status": "worked",
+  "detail": "status=200 verify_link_on_page=True"
+ },
+ {
+  "step": "verify email",
+  "status": "info",
+  "detail": "status=303 loc=/mfa/setup"
+ },
+ {
+  "step": "mfa setup page",
+  "status": "info",
+  "detail": "status=200 loc=None"
+ },
+ {
+  "step": "mfa enrol",
+  "status": "worked",
+  "detail": "status=200"
+ },
+ {
+  "step": "save goAML profile",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add officer",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add 2nd MLRO",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "operators listed with Rename",
+  "status": "info",
+  "detail": "ids=['1', '2', '3']"
+ },
+ {
+  "step": "retention forced to 2030-01-01 before STR",
+  "status": "info",
+  "detail": "('active', None, '2030-01-01')"
+ },
+ {
+  "step": "create STR draft",
+  "status": "info",
+  "detail": "303 /reports/1 ['Draft report saved.']"
+ },
+ {
+  "step": "report detail",
+  "status": "info",
+  "detail": "Report Detail \u2014 groAML Skip to content \u2630 gr AML Grovisor Test DNFBP Home Dashboard Screen a name Customers Reports groAML 0 L Layla MLRO mlro Grovisor Test DNFBP Reports Audit trail Policies Admin Feedback Freeze Obligations Transaction rules Ops status What's new About Privacy & Cookies Log out Home Dashboard Screen Customers 0 L Layla MLRO mlro Grovisor Test DNFBP What's new Audit Trails Policies Admin Feedback Freeze Obligations Transaction rules Ops status About Privacy & Cookies Log out Draft report saved. Compliance STR report Filing ID 1 \u00b7 draft Edit draft Download goAML XML Subject details Subject name Ahmed Abd Al-Jaleel Al-Hasnawi Nationality AE Date of birth 1980-01-01 Gender male"
+ },
+ {
+  "step": "export before submit",
+  "status": "info",
+  "detail": "400 application/json '{\"detail\":\"Cannot export goAML filing: source account number is required but missing.\"}'"
+ },
+ {
+  "step": "submit/finalise",
+  "status": "info",
+  "detail": "303 /reports/1 ['Cannot finalize report: the goAML export requires source account number; destination account number. The report is still a draft - edit it, fill these in and finalize again.']"
+ },
+ {
+  "step": "export after submit",
+  "status": "info",
+  "detail": "400 application/json None"
+ },
+ {
+  "step": "retention after STR draft, finalise refused",
+  "status": "info",
+  "detail": "('active', None, '2030-01-01')"
+ },
+ {
+  "step": "edit finalised report (builder)",
+  "status": "info",
+  "detail": "200 t Home Dashboard Screen Customers 0 L Layla MLRO mlro Grovisor Test DNFBP What's new Audit Trails Policies Admin Feedbac"
+ },
+ {
+  "step": "re-save finalised report",
+  "status": "info",
+  "detail": "303 /reports/1 ['Draft report saved.']"
+ },
+ {
+  "step": "export after repair attempt",
+  "status": "info",
+  "detail": "200 '<report>\\n  <report_code>STR</report_code>\\n  <entity_reference>TEST-ORG-0001</entity_reference>\\n  <submission_code>NEW</s'"
+ },
+ {
+  "step": "submit report 2",
+  "status": "info",
+  "detail": "['Report finalized in groAML. It has not been sent to the UAE FIU; download the goAML XML and file it manually via the goAML portal.']"
+ },
+ {
+  "step": "export report 2",
+  "status": "info",
+  "detail": "200 application/xml attachment; filename=goAML_STR_2.xml len=2088"
+ },
+ {
+  "step": "retention after STR finalised (web)",
+  "status": "info",
+  "detail": "('active', None, '2036-12-02')"
+ },
+ {
+  "step": "retention audit",
+  "status": "info",
+  "detail": "['{\"customer_id\": 1, \"from\": \"2030-01-01\", \"to\": \"2036-12-02\", \"retention_years\": 10, \"trigger\": \"report.finalized\"}']"
+ },
+ {
+  "step": "mobile close",
+  "status": "info",
+  "detail": "200 {\"retention_until\":\"2036-12-02\",\"exit_date\":\"2026-12-02\",\"exit_reason\":\"customer_request\"}"
+ },
+ {
+  "step": "mobile txn 2099 on closed customer",
+  "status": "info",
+  "detail": "200 {\"transaction_id\":1,\"triggered_rules\":[]}"
+ },
+ {
+  "step": "retention after mobile 2099 txn",
+  "status": "info",
+  "detail": "('closed', '2026-12-02', '2109-01-01')"
+ }
+]
