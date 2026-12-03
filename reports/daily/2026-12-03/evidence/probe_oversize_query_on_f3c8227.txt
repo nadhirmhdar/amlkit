@@ -1,0 +1,29 @@
+      303     159 ms  UAE PASS callback, state=100 KB
+      303       8 ms  UAE PASS callback, code=100 KB
+      303      72 ms  customer callback, state=100 KB (anon)
+      200      36 ms  /login GET with next=100 KB
+      200      10 ms  GET / with Cookie of 100 KB
+      200       8 ms  GET /unlock/<token 100 KB>
+      303      10 ms  UAE PASS callback, state=1 MB
+      303      10 ms  UAE PASS callback, code=1 MB
+      303       9 ms  customer callback, state=1 MB (anon)
+      200       9 ms  /login GET with next=1 MB
+      200       6 ms  GET / with Cookie of 1 MB
+      200      19 ms  GET /unlock/<token 1 MB>
+      303      71 ms  UAE PASS callback, state=10 MB
+      303      60 ms  UAE PASS callback, code=10 MB
+      303      54 ms  customer callback, state=10 MB (anon)
+      200      62 ms  /login GET with next=10 MB
+      200      32 ms  GET / with Cookie of 10 MB
+      200     164 ms  GET /unlock/<token 10 MB>
+      303      71 ms  query with 50,000 repeated params
+      303       4 ms  query with NUL / invalid UTF-8
+      404      42 ms  path with 100,000 slashes
+== app still healthy:
+      200       3 ms  GET /login after all of the above
+== response size / reflection for 1 MB inputs
+ /login?next=1MB                      response bytes=    9440  reflects input=False
+ /unlock/<1MB>                        response bytes= 2003417  reflects input=True
+ /auth/uaepass/callback?state=1MB     response bytes=       0  reflects input=False
+== /unlock/{token} reflection escaping
+ raw '<script>alert' present: False | escaped form present: False
