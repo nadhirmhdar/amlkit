@@ -1,0 +1,9 @@
+ref=origin/master newest_changelog_entry=2026-11-01 headings=2
+screening_commits_after_entry=6
+  bfb0253 2026-11-19 Screening: a DOB typo or dd/mm swap no longer silences an exact name match (#466)
+  a524fba 2026-11-19 Screening: one hit and one alert per politically exposed person across lists (#465)
+  cdf3801 2026-11-18 Screening: compare countries as ISO codes (Amit Shah and other PEP/sanctions hits were being dropped) (#464)
+  bbc035d 2026-11-07 WP-30: reason codes must fit the disposition; sanctions refresh every 4 hours (L-120, L-121, L-123) (#461)
+  39d1303 2026-11-02 WP-24: name screening residuals — homoglyph folding, Urdu yeh, split tokens, extra-token containment (N3, F2) (#452)
+  f368e4c 2026-11-02 WP-23: dataset-first obligation wording, derived replica state on /admin/ops, two-step self-unlock, dev requirements, operator-name hardening (CS-23, CR-30/31/32, O1) (#454)
+exit=0
