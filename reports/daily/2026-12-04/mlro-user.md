@@ -24,7 +24,7 @@ I used the `/changelog` page ("What's new" in the user menu), which I had not ex
   - #464 compares countries as ISO codes. PEP and sanctions hits such as "Amit Shah" were being dropped before this fix.
   - #465 raises one hit and one alert per politically exposed person across lists.
   - #466 means a DOB typo or a dd/mm swap no longer silences an exact name match.
-  - Reason codes must now fit the disposition, and sanctions refresh now runs every 4 hours (#7 on 11-07).
+  - Reason codes must now fit the disposition, and sanctions refresh now runs every 4 hours (WP-30, 2026-11-07).
 
   None of this is in the changelog. The page does not mention country, retention, four-eyes, MFA or trial. An MLRO who relies on the file in a regulator conversation ("what changed in your screening and when?") gets a record that stops three weeks ago, and the dropped-hit fix is the one a firm would most need to disclose. Suggested fix: add the screening entries now, and make a changelog line part of the merge checklist for user-visible changes. Mark them clearly where they alter past results (a rescreen after #464 may raise alerts that were previously missed).
 - **CH2, REFUTED as a defect.** The unseen-dot logic is correct: per operator, cleared on view, and the page is login-only.
