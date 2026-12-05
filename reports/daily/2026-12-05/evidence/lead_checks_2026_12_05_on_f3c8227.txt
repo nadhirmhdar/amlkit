@@ -1,0 +1,16 @@
+master=f3c8227121fbec1d4c3860c63b4a383a4656f975  amlkit/ on lead branch identical to master (git diff --quiet origin/master -- amlkit)
+--- nt1_country_mismatch_silences_exact_name_dob_2026_12_05.py (scratch venv: rapidfuzz, pyyaml)
+query_countries=None score=1.00 hit=True adj={}
+query_countries=['IR'] score=1.00 hit=True adj={}
+query_countries=['AE'] score=0.80 hit=False adj={'country_mismatch': -0.2}
+query_countries=['US'] score=0.80 hit=False adj={'country_mismatch': -0.2}
+query_countries=['AE', 'GB'] score=0.80 hit=False adj={'country_mismatch': -0.2}
+threshold=0.85 silenced=[['AE'], ['US'], ['AE', 'GB']]
+exit=0
+--- ve1_verify_email_get_consumes_token_2026_12_05.py
+GET /verify-email handler=verify_email line=371 side_effect_calls=['consume_email_verify_token', 'create_session']
+exit=0
+--- ch1_changelog_stale_vs_screening_merges_2026_12_04.py
+ref=origin/master newest_changelog_entry=2026-11-01 headings=2
+screening_commits_after_entry=6
+exit=0
