@@ -1,0 +1,19 @@
+timestamp,action,user,object_type,object_id,detail
+2026-12-05T01:40:38+00:00,operator.login,Omar Officer,operator,2,
+2026-12-05T01:40:37+00:00,risk.assess,Layla MLRO,customer,3,"{""rating"": ""low"", ""score"": 5.0, ""ruleset"": ""2025.12.2"", ""edd"": false}"
+2026-12-05T01:40:37+00:00,screening.run,Layla MLRO,screening,3,"{""query"": ""Mohammed Ali Hassan Al-Rashid"", ""trigger"": ""onboarding"", ""candidates"": 2, ""hits"": 0, ""alerts_created"": 0, ""datasets_used"": [""ae_local_terrorists"", ""cia"", ""ofac"", ""un_consolidated""]}"
+2026-12-05T01:40:37+00:00,customer.onboard,Layla MLRO,customer,3,"{""reference"": ""AUD-3"", ""name"": ""Mohammed Ali Hassan Al-Rashid""}"
+2026-12-05T01:40:37+00:00,risk.assess,Layla MLRO,customer,2,"{""rating"": ""low"", ""score"": 5.0, ""ruleset"": ""2025.12.2"", ""edd"": false}"
+2026-12-05T01:40:37+00:00,screening.run,Layla MLRO,screening,2,"{""query"": ""Layla Test"", ""trigger"": ""onboarding"", ""candidates"": 1, ""hits"": 0, ""alerts_created"": 0, ""datasets_used"": [""ae_local_terrorists"", ""cia"", ""ofac"", ""un_consolidated""]}"
+2026-12-05T01:40:37+00:00,customer.onboard,Layla MLRO,customer,2,"{""reference"": ""AUD-2"", ""name"": ""Layla Test""}"
+2026-12-05T01:40:37+00:00,risk.assess,Layla MLRO,customer,1,"{""rating"": ""low"", ""score"": 5.0, ""ruleset"": ""2025.12.2"", ""edd"": false}"
+2026-12-05T01:40:37+00:00,screening.run,Layla MLRO,screening,1,"{""query"": ""=HYPERLINK(\""http://evil.example\"",\""x\"")Test Person"", ""trigger"": ""onboarding"", ""candidates"": 1, ""hits"": 0, ""alerts_created"": 0, ""datasets_used"": [""ae_local_terrorists"", ""cia"", ""ofac"", ""un_consolidated""]}"
+2026-12-05T01:40:37+00:00,customer.onboard,Layla MLRO,customer,1,"{""reference"": ""AUD-1"", ""name"": ""=HYPERLINK(\""http://evil.example\"",\""x\"")Test Person""}"
+2026-12-05T01:40:37+00:00,operator.create,Layla MLRO,operator,3,"{""email"": ""[REDACTED-EMAIL]"", ""role"": ""mlro""}"
+2026-12-05T01:40:37+00:00,operator.create,Layla MLRO,operator,2,"{""email"": ""[REDACTED-EMAIL]"", ""role"": ""officer""}"
+2026-12-05T01:40:37+00:00,org.profile_update,Layla MLRO,organization,1,"{""org_address"": ""Office 12, Business Bay, Dubai"", ""reporting_person_name"": ""Layla MLRO"", ""reporting_person_title"": ""MLRO"", ""reporting_person_phone"": ""+971501234567"", ""goaml_entity_reference"": ""TEST-ORG-0001""}"
+2026-12-05T01:40:37+00:00,mfa.enrolled,Layla MLRO,operator,1,
+2026-12-05T01:40:36+00:00,operator.login,Layla MLRO,operator,1,
+2026-12-05T01:40:36+00:00,operator.email_verified,Layla MLRO,operator,1,"{""email"": ""[REDACTED-EMAIL]""}"
+2026-12-05T01:40:36+00:00,operator.verification_sent,Layla MLRO,operator,1,"{""email"": ""[REDACTED-EMAIL]"", ""delivery"": ""not_configured""}"
+2026-12-05T01:40:36+00:00,organization.register,Layla MLRO,organization,1,"{""org_name"": ""Grovisor Test DNFBP"", ""pending_payment"": false}"
