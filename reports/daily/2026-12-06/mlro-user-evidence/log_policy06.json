@@ -1,0 +1,162 @@
+[
+ {
+  "step": "register org",
+  "status": "worked",
+  "detail": "status=200 verify_link_on_page=True"
+ },
+ {
+  "step": "verify email",
+  "status": "info",
+  "detail": "status=303 loc=/mfa/setup"
+ },
+ {
+  "step": "mfa setup page",
+  "status": "info",
+  "detail": "status=200 loc=None"
+ },
+ {
+  "step": "mfa enrol",
+  "status": "worked",
+  "detail": "status=200"
+ },
+ {
+  "step": "save goAML profile",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add officer",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add 2nd MLRO",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "operators listed with Rename",
+  "status": "info",
+  "detail": "ids=['1', '2', '3']"
+ },
+ {
+  "step": "upload v1",
+  "status": "info",
+  "detail": "303 ['Policy &#39;AML Policy&#39; uploaded successfully (version 1)']"
+ },
+ {
+  "step": "upload v2 same title",
+  "status": "info",
+  "detail": "303 ['Policy &#39;AML Policy&#39; uploaded successfully (version 2)']"
+ },
+ {
+  "step": "upload same title other category",
+  "status": "info",
+  "detail": "303 ['Policy &#39;AML Policy&#39; uploaded successfully (version 3)']"
+ },
+ {
+  "step": "upload invalid category",
+  "status": "info",
+  "detail": "303 ['Upload failed: Invalid category: Bogus']"
+ },
+ {
+  "step": "upload empty title",
+  "status": "info",
+  "detail": "422 []"
+ },
+ {
+  "step": "upload ext/content mismatch (txt as .pdf)",
+  "status": "info",
+  "detail": "303 ['File validation failed: File type not allowed or unrecognised. Allowed types: PDF, DOCX.']"
+ },
+ {
+  "step": "upload exe renamed .pdf",
+  "status": "info",
+  "detail": "303 ['File validation failed: File type not allowed or unrecognised. Allowed types: PDF, DOCX.']"
+ },
+ {
+  "step": "upload quote+CRLF filename",
+  "status": "info",
+  "detail": "303 ['Policy &#39;Hdr&#39; uploaded successfully (version 1)']"
+ },
+ {
+  "step": "upload uppercase .PDF",
+  "status": "info",
+  "detail": "303 ['Policy &#39;Up&#39; uploaded successfully (version 1)']"
+ },
+ {
+  "step": "upload html-title",
+  "status": "info",
+  "detail": "303 ['Policy &#39;&lt;script&gt;alert(1)&lt;/script&gt;&#39; uploaded successfully (version 1)']"
+ },
+ {
+  "step": "upload very long title",
+  "status": "info",
+  "detail": "303 ['Policy &#39;TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT&#39; uploaded successfully (version 1)']"
+ },
+ {
+  "step": "page",
+  "status": "info",
+  "detail": "200 versions=[] raw-script-tag=False"
+ },
+ {
+  "step": "download links",
+  "status": "info",
+  "detail": "['6', '3', '2', '1', '4', '7', '5']"
+ },
+ {
+  "step": "download 6",
+  "status": "info",
+  "detail": "200 application/pdf attachment; filename=\"s.pdf\" bytes=45"
+ },
+ {
+  "step": "download 3",
+  "status": "info",
+  "detail": "200 application/pdf attachment; filename=\"aml_o.pdf\" bytes=45"
+ },
+ {
+  "step": "download 2",
+  "status": "info",
+  "detail": "200 application/pdf attachment; filename=\"aml_v2.pdf\" bytes=45"
+ },
+ {
+  "step": "download missing id",
+  "status": "info",
+  "detail": "404 None '{\"detail\":\"Policy not found: id=9999\"}'"
+ },
+ {
+  "step": "officer upload",
+  "status": "info",
+  "detail": "303 ['This action requires the mlro role; your account is officer.']"
+ },
+ {
+  "step": "officer sees list",
+  "status": "info",
+  "detail": "200 upload-form=False"
+ },
+ {
+  "step": "officer download",
+  "status": "info",
+  "detail": "200"
+ },
+ {
+  "step": "anon /policies",
+  "status": "info",
+  "detail": "303 /login"
+ },
+ {
+  "step": "anon /policies/6/download",
+  "status": "info",
+  "detail": "303 /login"
+ },
+ {
+  "step": "audit policy rows",
+  "status": "info",
+  "detail": "[('policy.upload', '{\"policy_id\": 1, \"title\": \"AML Policy\", \"category\": \"AML_Policy\", \"version\": 1, \"filename\"'), ('policy.upload', '{\"policy_id\": 2, \"title\": \"AML Policy\", \"category\": \"AML_Policy\", \"version\": 2, \"filename\"'), ('policy.upload', '{\"policy_id\": 3, \"title\": \"AML Policy\", \"category\": \"Other\", \"version\": 3, \"filename\": \"am'), ('policy.upload', '{\"policy_id\": 4, \"title\": \"Hdr\", \"category\": \"Other\", \"version\": 1, \"filename\": \"a%22b%0D%'), ('policy.upload', '{\"policy_id\": 5, \"title\": \"Up\", \"category\": \"Other\", \"version\": 1, \"filename\": \"UP.PDF\"}'), ('policy.upload', '{\"policy_id\": 6, \"title\": \"<script>alert(1)</script>\", \"category\": \"Other\", \"version\": 1, '), ('policy.upload', '{\"policy_id\": 7, \"title\": \"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT'), ('policy.download', '{\"policy_id\": 6, \"title\": \"<script>alert(1)</script>\", \"version\": 1}'), ('policy.download', '{\"policy_id\": 3, \"title\": \"AML Policy\", \"version\": 3}'), ('policy.download', '{\"policy_id\": 2, \"title\": \"AML Policy\", \"version\": 2}'), ('policy.download', '{\"policy_id\": 6, \"title\": \"<script>alert(1)</script>\", \"version\": 1}')]"
+ },
+ {
+  "step": "retention/expiry/review-date fields on page",
+  "status": "info",
+  "detail": "['review']"
+ }
+]
