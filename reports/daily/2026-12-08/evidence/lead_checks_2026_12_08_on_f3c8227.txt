@@ -1,0 +1,15 @@
+bo1_invoice_events_unordered_2026_12_08.py exit=0 :: BO1_reproduced=True final_status=past_due
+ch1_changelog_stale_vs_screening_merges_2026_12_04.py exit=0 ::   f368e4c 2026-11-02 WP-23: dataset-first obligation wording, derived replica state on /admin/ops, two-step self-unlock, dev requirements, operator-name hardening (CS-23, CR-30/31/32, O1) (#454)
+ds1_partial_stale_gate_2026_11_27.py exit=0 :: DS1 gate passes on one fresh list while the UAE list is in breach=True
+ed3_ed5_no_identity_correction_2026_12_08.py exit=0 :: ED3=True ED4=True ED5=True
+f1_disposition_race_2026_11_24.py exit=0 :: F1  confirmed true_positive overwritten to false_positive with live freeze obligation=True
+f2_onboard_commit_before_screen_2026_11_25.py exit=0 :: F2  active customer left unscreened and unrated (UN-listed name)=True
+nt1_country_mismatch_silences_exact_name_dob_2026_12_05.py exit=0 :: threshold=0.85 silenced=[['AE'], ['US'], ['AE', 'GB']]
+po1_po6_policy_versioning_2026_12_06.py exit=0 :: PO1_reproduced=True PO6_reproduced=True
+rs1_rescreen_on_stale_lists_2026_11_29.py exit=0 :: RS1 rescreen runs on stale lists with no staleness signal=True
+rt4_csv_no_retention_2026_11_30.py exit=0 :: missing: ['retention_until', 'exit_date']
+rx1_future_txn_mobile_http_2026_12_01.py exit=0 :: retention_until before=2036-12-08 after=2109-01-01
+rx1_kyt_future_date_evades_structuring_2026_12_02.py exit=0 :: structuring on A (correct date)=True  on B (2099 typo)=False
+st1_adhoc_screen_on_stale_lists_2026_11_26.py exit=0 :: ST1 onboarding fails closed but ad-hoc screen returns CLEAR on stale lists=True
+ul1_unlock_page_indexable_token_2026_12_03.py exit=0 :: UL1 reproduces
+ve1_verify_email_get_consumes_token_2026_12_05.py exit=0 :: GET /verify-email handler=verify_email line=371 side_effect_calls=['consume_email_verify_token', 'create_session']
