@@ -1,0 +1,25 @@
+.
+=================================== FAILURES ===================================
+__________________ test_reverse_delivery_leaves_org_past_due ___________________
+client = <starlette.testclient.TestClient object at 0x7fc38c166a50>
+stripe_env = None
+    def test_reverse_delivery_leaves_org_past_due(client, stripe_env):
+        now = int(time.time())
+        _set_org(plan="starter", plan_status="active", billing_customer_id="cus_1", billing_subscription_id="sub_1")
+        # Stripe order of occurrence: failed at T, retry paid at T+3600. Delivery order reversed:
+        _post_webhook(client, _inv("evt_paid", "invoice.paid", now + 3600))
+        print("after paid (newer) :", _org()["plan_status"])
+        _post_webhook(client, _inv("evt_failed", "invoice.payment_failed", now))
+        print("after failed (older):", _org()["plan_status"])
+>       assert _org()["plan_status"] == "active", "BO1 confirmed: an older payment_failed delivered late leaves the org past_due"
+E       AssertionError: BO1 confirmed: an older payment_failed delivered late leaves the org past_due
+E       assert 'past_due' == 'active'
+E         
+E         - active
+E         + past_due
+tests/test_zz_probe_bo1.py:17: AssertionError
+tests/test_zz_probe_bo1.py::test_reverse_delivery_leaves_org_past_due
+    from starlette.testclient import TestClient as TestClient  # noqa
+=========================== short test summary info ============================
+FAILED tests/test_zz_probe_bo1.py::test_reverse_delivery_leaves_org_past_due
+1 failed, 1 passed, 1 warning in 3.35s
