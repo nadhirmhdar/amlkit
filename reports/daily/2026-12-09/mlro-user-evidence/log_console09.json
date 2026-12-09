@@ -1,0 +1,127 @@
+[
+ {
+  "step": "register org",
+  "status": "worked",
+  "detail": "status=200 verify_link_on_page=True"
+ },
+ {
+  "step": "verify email",
+  "status": "info",
+  "detail": "status=303 loc=/mfa/setup"
+ },
+ {
+  "step": "mfa setup page",
+  "status": "info",
+  "detail": "status=200 loc=None"
+ },
+ {
+  "step": "mfa enrol",
+  "status": "worked",
+  "detail": "status=200"
+ },
+ {
+  "step": "save goAML profile",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add officer",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add 2nd MLRO",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "operators listed with Rename",
+  "status": "info",
+  "detail": "ids=['1', '2', '3']"
+ },
+ {
+  "step": "org1 onboard hit",
+  "status": "info",
+  "detail": "303 ['Onboarded. MATCH FOUND on a UN / UAE-local sanctions list - see alerts, freeze without delay and do not tip off.']"
+ },
+ {
+  "step": "org1 MLRO GET /console",
+  "status": "info",
+  "detail": "303 / leaks=False"
+ },
+ {
+  "step": "org1 MLRO GET /console/org/1/alerts",
+  "status": "info",
+  "detail": "303 /console leaks=False"
+ },
+ {
+  "step": "org1 MLRO GET /console/org/1/customers",
+  "status": "info",
+  "detail": "303 /console leaks=False"
+ },
+ {
+  "step": "org1 MLRO GET /console/org/1/alerts?status=all",
+  "status": "info",
+  "detail": "303 /console leaks=False"
+ },
+ {
+  "step": "org2 MLRO GET /console",
+  "status": "info",
+  "detail": "303 / leaks=False"
+ },
+ {
+  "step": "org2 MLRO GET /console/org/1/alerts",
+  "status": "info",
+  "detail": "303 /console leaks=False"
+ },
+ {
+  "step": "org2 MLRO GET /console/org/1/customers",
+  "status": "info",
+  "detail": "303 /console leaks=False"
+ },
+ {
+  "step": "org2 MLRO GET /console/org/1/alerts?status=all",
+  "status": "info",
+  "detail": "303 /console leaks=False"
+ },
+ {
+  "step": "anon /console",
+  "status": "info",
+  "detail": "303 /login"
+ },
+ {
+  "step": "org2 SUPER-ADMIN GET /console",
+  "status": "info",
+  "detail": "200 None shows_org1_data=False"
+ },
+ {
+  "step": "org2 SUPER-ADMIN GET /console/org/1/alerts",
+  "status": "info",
+  "detail": "200 None shows_org1_data=True"
+ },
+ {
+  "step": "org2 SUPER-ADMIN GET /console/org/1/customers",
+  "status": "info",
+  "detail": "200 None shows_org1_data=True"
+ },
+ {
+  "step": "org2 SUPER-ADMIN GET /console/org/1/alerts?status=all",
+  "status": "info",
+  "detail": "200 None shows_org1_data=True"
+ },
+ {
+  "step": "org1 /audit shows the super-admin view?",
+  "status": "info",
+  "detail": "True actor-email-shown=False"
+ },
+ {
+  "step": "org1 export rows for console views",
+  "status": "info",
+  "detail": "['2026-12-09T01:40:21+00:00,console.org_alerts.view,other@mlro-test.local,organization,1,\"{\"\"super_admin_org_id\"\": 2, \"\"status_filter\"\": \"\"all\"\"}\"', '2026-12-09T01:40:21+00:00,console.org_customers.view,other@mlro-test.local,organization,1,\"{\"\"super_admin_org_id\"\": 2}\"', '2026-12-09T01:40:21+00:00,console.org_alerts.view,other@mlro-test.local,organization,1,\"{\"\"super_admin_org_id\"\": 2, \"\"status_filter\"\": \"\"open\"\"}\"']"
+ },
+ {
+  "step": "org2 own audit rows of console views",
+  "status": "info",
+  "detail": "[(1, 'console.org_alerts.view', 'other@mlro-test.local'), (1, 'console.org_customers.view', 'other@mlro-test.local'), (1, 'console.org_alerts.view', 'other@mlro-test.local')]"
+ }
+]
