@@ -1,0 +1,5 @@
+drilldowns_audited=True
+overview_audited=False
+privacy_mentions_vendor_access=False
+CO2_reproduced=True
+exit=0
