@@ -1,0 +1,147 @@
+[
+ {
+  "step": "register org",
+  "status": "worked",
+  "detail": "status=200 verify_link_on_page=True"
+ },
+ {
+  "step": "verify email",
+  "status": "info",
+  "detail": "status=303 loc=/mfa/setup"
+ },
+ {
+  "step": "mfa setup page",
+  "status": "info",
+  "detail": "status=200 loc=None"
+ },
+ {
+  "step": "mfa enrol",
+  "status": "worked",
+  "detail": "status=200"
+ },
+ {
+  "step": "save goAML profile",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add officer",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add 2nd MLRO",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "operators listed with Rename",
+  "status": "info",
+  "detail": "ids=['1', '2', '3']"
+ },
+ {
+  "step": "create deadline due yesterday",
+  "status": "info",
+  "detail": "200 {\"id\":1,\"title\":\"Due yesterday\",\"description\":\"\",\"due_date\":\"2026-12-09\",\"recurrence\":\"annual\",\"reminder_days_before\":7,"
+ },
+ {
+  "step": "create deadline due today",
+  "status": "info",
+  "detail": "200 {\"id\":2,\"title\":\"Due today\",\"description\":\"\",\"due_date\":\"2026-12-10\",\"recurrence\":\"annual\",\"reminder_days_before\":7,\"com"
+ },
+ {
+  "step": "create deadline due tomorrow",
+  "status": "info",
+  "detail": "200 {\"id\":3,\"title\":\"Due tomorrow\",\"description\":\"\",\"due_date\":\"2026-12-11\",\"recurrence\":\"annual\",\"reminder_days_before\":7,\""
+ },
+ {
+  "step": "calendar row 'Due yesterday' overdue?",
+  "status": "info",
+  "detail": "True | itle Due Date Status Due yesterday 2026-12-09 overdue past due Due today "
+ },
+ {
+  "step": "calendar row 'Due today' overdue?",
+  "status": "info",
+  "detail": "True | s=\"tag high\">past due Due today 2026-12-10 overdue past due Due tomorrow "
+ },
+ {
+  "step": "calendar row 'Due tomorrow' overdue?",
+  "status": "info",
+  "detail": "False | s=\"tag high\">past due Due tomorrow 2026-12-11 pending Independent review is required before dismissing a sanctions or proliferation match \u2014 a differen"
+ },
+ {
+  "step": "calendar actions",
+  "status": "info",
+  "detail": "[]"
+ },
+ {
+  "step": "complete/done control on page",
+  "status": "info",
+  "detail": "[]"
+ },
+ {
+  "step": "PATCH completed_at",
+  "status": "info",
+  "detail": "200 completed_at=None"
+ },
+ {
+  "step": "PATCH impossible date",
+  "status": "info",
+  "detail": "400 {\"error\":\"due_date must be an ISO date (YYYY-MM-DD).\"}"
+ },
+ {
+  "step": "PATCH empty title",
+  "status": "info",
+  "detail": "200"
+ },
+ {
+  "step": "3000-char title",
+  "status": "info",
+  "detail": "200"
+ },
+ {
+  "step": "html title escaped",
+  "status": "info",
+  "detail": "200 raw=False"
+ },
+ {
+  "step": "completed_at column / any writer",
+  "status": "info",
+  "detail": "0"
+ },
+ {
+  "step": "officer calendar",
+  "status": "info",
+  "detail": "200"
+ },
+ {
+  "step": "officer create",
+  "status": "info",
+  "detail": "200"
+ },
+ {
+  "step": "org2 list leaks",
+  "status": "info",
+  "detail": "200 False"
+ },
+ {
+  "step": "org2 patch org1 deadline",
+  "status": "info",
+  "detail": "404"
+ },
+ {
+  "step": "org2 delete org1 deadline",
+  "status": "info",
+  "detail": "404"
+ },
+ {
+  "step": "MLRO delete",
+  "status": "info",
+  "detail": "204"
+ },
+ {
+  "step": "audit rows",
+  "status": "info",
+  "detail": "['compliance.deadline_created', 'compliance.deadline_created', 'compliance.deadline_created', 'compliance.deadline_created', 'compliance.deadline_created', 'compliance.deadline_created', 'compliance.deadline_deleted']"
+ }
+]
