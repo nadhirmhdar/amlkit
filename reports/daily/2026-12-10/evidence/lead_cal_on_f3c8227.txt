@@ -1,0 +1,6 @@
+cal1_string_compare_present=True
+cal1_due_today_flagged_overdue=True
+cal2_no_completed_at_write=True writers=[]
+cal6_reminder_only_in=['amlkit/db.py', 'amlkit/queries.py'] unused=True
+CAL_reproduced=True
+exit=0
