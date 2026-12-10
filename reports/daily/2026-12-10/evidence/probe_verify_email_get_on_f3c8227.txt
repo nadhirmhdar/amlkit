@@ -1,0 +1,10 @@
+== analyst: operator 2
+ scanner GET -> 303 location='/?msg=Email%20verified.%20Welcome%20to%20groAML.' set-cookie session: True
+   sessions minted: 1 | email_verified_at set: True | mfa_verified on session: [(1,)]
+   scanner then GET /customers -> 200 ''
+ real user clicks the same link -> 200 body says invalid/used: True
+== mlro: operator 3
+ scanner GET -> 303 location='/mfa/setup' set-cookie session: True
+   sessions minted: 1 | email_verified_at set: True | mfa_verified on session: [(0,)]
+   scanner then GET /customers -> 303 '/login'
+ real user clicks the same link -> 200 body says invalid/used: True
