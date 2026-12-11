@@ -1,0 +1,26 @@
+== anonymous token / account pages
+ 200 /unlock/AAAAAAAAAAAAAAAAAAAAAAAAAA X-Robots-Tag=None meta-robots=None canonical=['<link rel="canonical" href="https://groaml.grovisor.ae/unlock/AAAAAAAAAAAAAAAAAA']
+ 200 /unlock/TTTTTTTTTTTTTTTTTTTTTTTTTT X-Robots-Tag=None meta-robots=None canonical=['<link rel="canonical" href="https://groaml.grovisor.ae/unlock/TTTTTTTTTTTTTTTTTT']
+ 200 /verify-email?token=AAAAAAAAAAAAAA X-Robots-Tag=None meta-robots=None canonical=['<link rel="canonical" href="https://groaml.grovisor.ae/verify-email">']
+ 200 /setup?token=AAAAAAAAAAAAAAAAAAAAA X-Robots-Tag=None meta-robots=None canonical=['<link rel="canonical" href="https://groaml.grovisor.ae/setup">']
+ 200 /login                             X-Robots-Tag=None meta-robots=['<meta name="robots" content="noindex, nofollow">'] canonical=['<link rel="canonical" href="https://groaml.grovisor.ae/login">']
+ 200 /register-organization             X-Robots-Tag=None meta-robots=['<meta name="robots" content="noindex, nofollow">'] canonical=['<link rel="canonical" href="https://groaml.grovisor.ae/register-organization">']
+ 303 /mfa/verify                        X-Robots-Tag=None meta-robots=None canonical=None
+== robots.txt
+User-agent: *
+Disallow: /customers
+Disallow: /alerts
+Disallow: /admin
+Disallow: /audit
+Disallow: /reports
+Disallow: /compliance
+Disallow: /billing
+Disallow: /dashboard
+Disallow: /screen
+Disallow: /freeze
+Disallow: /policies
+Disallow: /notifications
+Disallow: /profile
+Allow: /
+Sitemap: https://groaml.grovisor.ae/sitemap.xml
+
