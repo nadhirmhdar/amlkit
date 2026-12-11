@@ -1,0 +1,87 @@
+[
+ {
+  "step": "register org",
+  "status": "worked",
+  "detail": "status=200 verify_link_on_page=True"
+ },
+ {
+  "step": "verify email",
+  "status": "info",
+  "detail": "status=303 loc=/mfa/setup"
+ },
+ {
+  "step": "mfa setup page",
+  "status": "info",
+  "detail": "status=200 loc=None"
+ },
+ {
+  "step": "mfa enrol",
+  "status": "worked",
+  "detail": "status=200"
+ },
+ {
+  "step": "save goAML profile",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add officer",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add 2nd MLRO",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "operators listed with Rename",
+  "status": "info",
+  "detail": "ids=['1', '2', '3']"
+ },
+ {
+  "step": "MLRO disagrees",
+  "status": "info",
+  "detail": "303 ['Overridden and escalated.']"
+ },
+ {
+  "step": "alert card after override",
+  "status": "info",
+  "detail": "alert-1\"> Mohammed Ali Hassan Al-Rashid sanction 1.000 Person \u00b7 UN Consolidated \u00b7 DOB 1968-01-01 \u00b7 IR Unassigned Assign to me Matched against Mohammed Ali Hassan Al-Rashid \u00b7 E-1 Also listed as: Muhammad Ali Hasan al-Rashid SANCTIONS match. Freeze without delay and without prior notice; report to the supervisory authority. Do not tip off. Exact canonical match on 4 name token(s) \u2014 every token of the query matched a token of the listed name after normalisation. propose \u2014 false positive \u00b7 Date of birth does not match \u00b7 Omar Officer \u00b7 2026-12-11T01:40:45+00:00 \u201cOfficer thinks DOB differs\u201d override \u2014 escalated \u00b7 Other - see narrative \u00b7 Layla MLRO \u00b7 2026-12-11T01:40:45+00:00 \u201cDisagree; this is the"
+ },
+ {
+  "step": "actions offered on escalated alert",
+  "status": "info",
+  "detail": "['/alerts/1/assign', '/acknowledge-disclaimer']"
+ },
+ {
+  "step": "MLRO re-disposition -> true_positive",
+  "status": "info",
+  "detail": "303 ['alert 1 already has a final disposition (status=escalated). Cannot re-disposition an already-resolved alert.']"
+ },
+ {
+  "step": "MLRO re-disposition -> escalated",
+  "status": "info",
+  "detail": "303 ['alert 1 already has a final disposition (status=escalated). Cannot re-disposition an already-resolved alert.']"
+ },
+ {
+  "step": "MLRO re-disposition -> false_positive",
+  "status": "info",
+  "detail": "303 ['alert 1 already has a final disposition (status=escalated). Cannot re-disposition an already-resolved alert.']"
+ },
+ {
+  "step": "status in DB",
+  "status": "info",
+  "detail": "('escalated', 'other')"
+ },
+ {
+  "step": "freeze obligations page",
+  "status": "info",
+  "detail": "200 re use on real client files. I Understand groAML uses a small number of strictly necessary cookies (sign-in, security, and one-time messages). No advertising or tracking cookies, and nothing is shared with third parties. Strictly necessary cookies only. No advertising or tracking. Learn more Got it "
+ },
+ {
+  "step": "dashboard mentions escalated/freeze",
+  "status": "info",
+  "detail": "[\"isor Test DNFBP Reports Audit trail Policies Admin Feedback Freeze Obligations Transaction rules Ops status What's new About P\", \" Test DNFBP What's new Audit Trails Policies Admin Feedback Freeze Obligations Transaction rules Ops status About Privacy & Co\"]"
+ }
+]
