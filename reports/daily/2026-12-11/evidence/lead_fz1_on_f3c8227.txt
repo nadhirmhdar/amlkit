@@ -1,0 +1,9 @@
+A after propose: status=pending_review
+A after override: status=escalated message='Overridden and escalated.' freeze_obligations=0
+  true_positive refused: alert 1 already has a final disposition (status=escalated). Cannot re-disposition an already-resolved alert.
+B after escalate: status=escalated freeze_obligations=0
+  true_positive refused: alert 2 already has a final disposition (status=escalated). Cannot re-disposition an already-resolved alert.
+C control true_positive: status=true_positive freeze_obligations=1
+FZ1_override_no_freeze=True FZ1b_escalate_no_freeze=True control_ok=True
+FZ1_reproduced=True
+exit=0 (script)
