@@ -1,0 +1,87 @@
+[
+ {
+  "step": "register org",
+  "status": "worked",
+  "detail": "status=200 verify_link_on_page=True"
+ },
+ {
+  "step": "verify email",
+  "status": "info",
+  "detail": "status=303 loc=/mfa/setup"
+ },
+ {
+  "step": "mfa setup page",
+  "status": "info",
+  "detail": "status=200 loc=None"
+ },
+ {
+  "step": "mfa enrol",
+  "status": "worked",
+  "detail": "status=200"
+ },
+ {
+  "step": "save goAML profile",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add officer",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add 2nd MLRO",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "operators listed with Rename",
+  "status": "info",
+  "detail": "ids=['1', '2', '3']"
+ },
+ {
+  "step": "mobile officer proposes dismissal",
+  "status": "info",
+  "detail": "200 {\"alert_id\":1,\"status\":\"pending_review\",\"awaiting_second_review\":true,\"independent_review\":\"pending\",\"message\":\"Staged for independent review - a second operator must confirm.\"}"
+ },
+ {
+  "step": "mobile MLRO mfa",
+  "status": "info",
+  "detail": "200"
+ },
+ {
+  "step": "review queue",
+  "status": "info",
+  "detail": "200 {\"customers\":[]}"
+ },
+ {
+  "step": "mobile MLRO overrides",
+  "status": "info",
+  "detail": "200 {\"alert_id\":1,\"status\":\"escalated\",\"awaiting_second_review\":false,\"independent_review\":\"completed\",\"message\":\"Overridden and escalated.\",\"risk_rating\":\"high\",\"risk_score\":165.0,\"requires_edd\":true}"
+ },
+ {
+  "step": "mobile re-disposition true_positive",
+  "status": "info",
+  "detail": "400 {\"detail\":\"alert 1 already has a final disposition (status=escalated). Cannot re-disposition an already-resolved alert.\"}"
+ },
+ {
+  "step": "mobile re-disposition escalated",
+  "status": "info",
+  "detail": "400 {\"detail\":\"alert 1 already has a final disposition (status=escalated). Cannot re-disposition an already-resolved alert.\"}"
+ },
+ {
+  "step": "mobile alert detail",
+  "status": "info",
+  "detail": "200 {\"id\":1,\"score\":1.0,\"score_detail\":\"{\\\"score\\\": 1.0, \\\"name_score\\\": 1.0, \\\"matched_name\\\": \\\"Mohammed Ali Hassan Al-Rashid\\\", \\\"features\\\": {\\\"name\\\": {\\\"exact_canonical\\\": true, \\\"tokens\\\": 4}}}\",\"matched_name\":\"Mohammed Ali Hassan Al-Rashid\",\"status\":\"escalated\",\"disposition\":\"Disagree: this is t"
+ },
+ {
+  "step": "API paths mentioning freeze",
+  "status": "info",
+  "detail": "['/freeze-obligations', '/freeze-obligations/{freeze_id}', '/freeze-obligations/{freeze_id}/execute', '/freeze-obligations/{freeze_id}/file-ffr', '/freeze-obligations/{freeze_id}/resolve', '/system/check-freeze-obligations']"
+ },
+ {
+  "step": "freeze obligations rows",
+  "status": "info",
+  "detail": "0"
+ }
+]
