@@ -1,0 +1,28 @@
+# lead 2026-12-12 on f3c8227
+## repro_lead/fg2_load_shrink_guard_2026_12_12.py
+initial load: entities = 100
+(a) zero parse: refused (un_consolidated: no entities parsed; refusing to clear existing data); entities = 100
+(b) partial parse (1 of 100): accepted, entities = 1, refreshed_at = 2026-12-12T03:36:03+00:00
+(c) staleness_report breach for un_consolidated = False
+FG2_zero_guard_present=True FG2_partial_parse_wipe=True no_breach=True
+FG2_residual_reproduced=True
+exit=0
+## repro_redteam/probe_freshness_gate.py (from routine/2026-12-12-red-team)
+ datasets_fresh=True  stale-breach list=[]  <- both fresh
+ datasets_fresh=True  stale-breach list=['un_consolidated']  <- ae_local_terrorists fresh, un_consolidated STALE (1000 h old)
+ datasets_fresh=True  stale-breach list=[]  <- ae_local_terrorists fresh, un_consolidated EMPTY (0 entities)
+ datasets_fresh=True  stale-breach list=['ae_local_terrorists']  <- un_consolidated fresh, ae_local_terrorists STALE
+ datasets_fresh=False stale-breach list=['ae_local_terrorists', 'un_consolidated']  <- both stale
+exit=0
+## repro_lead/ds1_partial_stale_gate_2026_11_27.py
+DS1 onboard with UAE list stale: accepted (customer OnboardingResult(customer_id=1, reference='DS1-1', screening=ScreeningResult(query='Zainab Omar Khalid', trigger='onboarding', threshold=0.85, candidates=1, hits=[], screening_id=1, alerts_created=0, unscreenable=False), ubo_screenings=[], risk=RiskAssessment(score=5.0, rating='low', requires_edd=False, factors={'jurisdiction': {'value': 'standard', 'points': 0}, 'sector': {'value': 'other', 'points': 5}, 'ownership_opacity': {'value': 'fully_transparent', 'points': 0}, 'delivery_channel': {'value': 'face_to_face', 'points': 0}, 'cash_intensity': {'value': 'non_cash', 'points': 0}, 'adverse_media': {'value': 'none', 'points': 0}, 'structure': {'value': 'natural_person', 'points': 0}}, ruleset_version='2025.12.2', next_review='2029-11-26'), blocked=False, unscreenable_names=[]))
+DS1 gate passes on one fresh list while the UAE list is in breach=True
+exit=0
+## repro_lead/fz1_escalated_no_freeze_2026_12_11.py
+FZ1_override_no_freeze=True FZ1b_escalate_no_freeze=True control_ok=True
+FZ1_reproduced=True
+exit=0
+ds1_partial_stale_gate_2026_11_27.py direct exit=0
+fz1_escalated_no_freeze_2026_12_11.py direct exit=0
+probe_freshness_gate.py direct exit=0
+(exit= lines above after a '| tail' are tail's status; the direct exits are listed here)
