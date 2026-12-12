@@ -1,0 +1,8 @@
+datasets columns: ['id', 'key', 'title', 'publisher', 'source_url', 'licence', 'is_mandatory', 'last_refresh', 'entity_count', 'max_age_hours', 'last_error', 'error_at', 'staleness_notified_at']
+mandatory datasets: [('ae_local_terrorists', 1, 24), ('un_consolidated', 1, 24)]
+screenable mandatory keys: ['ae_local_terrorists', 'un_consolidated']
+ datasets_fresh=True  stale-breach list=[]  <- both fresh
+ datasets_fresh=True  stale-breach list=['un_consolidated']  <- ae_local_terrorists fresh, un_consolidated STALE (1000 h old)
+ datasets_fresh=True  stale-breach list=[]  <- ae_local_terrorists fresh, un_consolidated EMPTY (0 entities)
+ datasets_fresh=True  stale-breach list=['ae_local_terrorists']  <- un_consolidated fresh, ae_local_terrorists STALE
+ datasets_fresh=False stale-breach list=['ae_local_terrorists', 'un_consolidated']  <- both stale
