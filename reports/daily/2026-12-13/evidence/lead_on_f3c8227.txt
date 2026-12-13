@@ -1,0 +1,67 @@
+master f3c8227121fbec1d4c3860c63b4a383a4656f975; scratch venv from requirements.txt; exit = python's own status (captured directly, not through a pipe)
+### repro_lead/ai1_ai2_narrative_notes_no_audit_2026_12_13.py
+status: 200 STUB NARRATIVE
+prompt sent to model: True
+note body verbatim in prompt: True
+pii.redact() changes the note: False | redacted form used: False
+audit rows before/after: 0 0
+AI1_notes_verbatim=True AI2_no_audit_row=True
+AI1_AI2_reproduced=True
+exit=0
+### repro_lead/fz1_escalated_no_freeze_2026_12_11.py
+
+========================================================================
+amlkit: NEW SCREENING MATCH ALERT
+To: m@t
+A screening has produced 1 new possible match (top score 1.00).
+
+No SMTP configured (AMLKIT_SMTP_HOST unset) -- printing to console only.
+
+  http://127.0.0.1:8000/alerts?status=open#alert-1
+========================================================================
+
+A after propose: status=pending_review
+A after override: status=escalated message='Overridden and escalated.' freeze_obligations=0
+  true_positive refused: alert 1 already has a final disposition (status=escalated). Cannot re-disposition an already-resolved alert.
+
+========================================================================
+amlkit: NEW SCREENING MATCH ALERT
+To: m@t
+A screening has produced 1 new possible match (top score 1.00).
+
+No SMTP configured (AMLKIT_SMTP_HOST unset) -- printing to console only.
+
+  http://127.0.0.1:8000/alerts?status=open#alert-2
+========================================================================
+
+B after escalate: status=escalated freeze_obligations=0
+  true_positive refused: alert 2 already has a final disposition (status=escalated). Cannot re-disposition an already-resolved alert.
+
+========================================================================
+amlkit: NEW SCREENING MATCH ALERT
+To: m@t
+A screening has produced 1 new possible match (top score 1.00).
+
+No SMTP configured (AMLKIT_SMTP_HOST unset) -- printing to console only.
+
+  http://127.0.0.1:8000/alerts?status=open#alert-3
+========================================================================
+
+C control true_positive: status=true_positive freeze_obligations=1
+FZ1_override_no_freeze=True FZ1b_escalate_no_freeze=True control_ok=True
+FZ1_reproduced=True
+exit=0
+### repro_lead/ds1_partial_stale_gate_2026_11_27.py
+DS1 datasets: [('ae_local_terrorists', True, True), ('un_sc_sanctions', True, False)]
+DS1 UAE list stale (2026-01-01), UN fresh -> datasets_fresh=True, UAE breach=True
+DS1 onboard with UAE list stale: accepted (customer OnboardingResult(customer_id=1, reference='DS1-1', screening=ScreeningResult(query='Zainab Omar Khalid', trigger='onboarding', threshold=0.85, candidates=1, hits=[], screening_id=1, alerts_created=0, unscreenable=False), ubo_screenings=[], risk=RiskAssessment(score=5.0, rating='low', requires_edd=False, factors={'jurisdiction': {'value': 'standard', 'points': 0}, 'sector': {'value': 'other', 'points': 5}, 'ownership_opacity': {'value': 'fully_transparent', 'points': 0}, 'delivery_channel': {'value': 'face_to_face', 'points': 0}, 'cash_intensity': {'value': 'non_cash', 'points': 0}, 'adverse_media': {'value': 'none', 'points': 0}, 'structure': {'value': 'natural_person', 'points': 0}}, ruleset_version='2025.12.2', next_review='2029-11-27'), blocked=False, unscreenable_names=[]))
+DS1 gate passes on one fresh list while the UAE list is in breach=True
+exit=0
+### repro_lead/fg2_load_shrink_guard_2026_12_12.py
+initial load: entities = 100
+(a) zero parse: refused (un_consolidated: no entities parsed; refusing to clear existing data); entities = 100
+(b) partial parse (1 of 100): accepted, entities = 1, refreshed_at = 2026-12-13T03:36:35+00:00
+(c) staleness_report breach for un_consolidated = False
+FG2_zero_guard_present=True FG2_partial_parse_wipe=True no_breach=True
+FG2_residual_reproduced=True
+exit=0
