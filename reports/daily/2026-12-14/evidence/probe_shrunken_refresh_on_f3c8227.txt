@@ -1,0 +1,4 @@
+ load(1000 entities) accepted -> entities in DB, dataset.entity_count = (1000, 1000)
+ load(   0 entities) REFUSED: un_consolidated: no entities parsed; refusing to clear existing data -> (1000, 1000)
+ load(   3 entities) accepted -> entities in DB, dataset.entity_count = (3, 3)
+staleness breach after the partial load: []
