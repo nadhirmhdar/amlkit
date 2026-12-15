@@ -1,0 +1,92 @@
+[
+ {
+  "step": "register org",
+  "status": "worked",
+  "detail": "status=200 verify_link_on_page=True"
+ },
+ {
+  "step": "verify email",
+  "status": "info",
+  "detail": "status=303 loc=/mfa/setup"
+ },
+ {
+  "step": "mfa setup page",
+  "status": "info",
+  "detail": "status=200 loc=None"
+ },
+ {
+  "step": "mfa enrol",
+  "status": "worked",
+  "detail": "status=200"
+ },
+ {
+  "step": "save goAML profile",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add officer",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add 2nd MLRO",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "operators listed with Rename",
+  "status": "info",
+  "detail": "ids=['1', '2', '3']"
+ },
+ {
+  "step": "Omar logs in before leaving",
+  "status": "info",
+  "detail": "303 /"
+ },
+ {
+  "step": "deactivated Omar tries to log in",
+  "status": "info",
+  "detail": "200 None"
+ },
+ {
+  "step": "login POST while deactivated (message)",
+  "status": "info",
+  "detail": "200 [] "
+ },
+ {
+  "step": "MLRO reactivates Omar",
+  "status": "info",
+  "detail": "303 ['Operator reactivated.']"
+ },
+ {
+  "step": "Omar logs in with the OLD password",
+  "status": "info",
+  "detail": "303 /"
+ },
+ {
+  "step": "pre-deactivation session still dead",
+  "status": "info",
+  "detail": "303 /login"
+ },
+ {
+  "step": "forced password change flag after reactivation",
+  "status": "info",
+  "detail": "no such column"
+ },
+ {
+  "step": "Omar's old assignment visible again",
+  "status": "info",
+  "detail": "True"
+ },
+ {
+  "step": "audit rows",
+  "status": "info",
+  "detail": "['operator.deactivate', 'operator.reactivate']"
+ },
+ {
+  "step": "officer tries to deactivate",
+  "status": "info",
+  "detail": "403"
+ }
+]
