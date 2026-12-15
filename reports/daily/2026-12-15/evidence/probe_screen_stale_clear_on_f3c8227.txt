@@ -1,0 +1,15 @@
+ NO datasets loaded at all                    HTTP 200 clear=True hits=0 candidates=0 keys=['candidates', 'clear', 'hits', 'low_confidence', 'query', 'threshold', 'unscreenable']
+
+========================================================================
+amlkit: NEW SCREENING MATCH ALERT
+To: a@alpha.ae
+A screening has produced 1 new possible match (top score 1.00).
+
+No SMTP configured (AMLKIT_SMTP_HOST unset) -- printing to console only.
+
+  http://127.0.0.1:8000/alerts?status=open#alert-1
+========================================================================
+
+ list loaded and fresh                        HTTP 200 clear=False hits=1 candidates=1 keys=['candidates', 'clear', 'hits', 'low_confidence', 'query', 'threshold', 'unscreenable']
+ list loaded but 2000 h stale                 HTTP 200 clear=False hits=1 candidates=1 keys=['candidates', 'clear', 'hits', 'low_confidence', 'query', 'threshold', 'unscreenable']
+ list stale AND emptied of entities           HTTP 200 clear=True hits=0 candidates=0 keys=['candidates', 'clear', 'hits', 'low_confidence', 'query', 'threshold', 'unscreenable']
