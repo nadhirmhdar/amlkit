@@ -1,0 +1,4 @@
+ NO datasets loaded                 HTTP 200  words present: no match, clear
+ list fresh                         HTTP 200  words present: 
+ list 2000 h stale                  HTTP 200  words present: 
+ list stale AND emptied             HTTP 200  words present: no match, clear
