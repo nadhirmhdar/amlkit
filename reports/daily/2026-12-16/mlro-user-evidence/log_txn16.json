@@ -1,0 +1,117 @@
+[
+ {
+  "step": "register org",
+  "status": "worked",
+  "detail": "status=200 verify_link_on_page=True"
+ },
+ {
+  "step": "verify email",
+  "status": "info",
+  "detail": "status=303 loc=/mfa/setup"
+ },
+ {
+  "step": "mfa setup page",
+  "status": "info",
+  "detail": "status=200 loc=None"
+ },
+ {
+  "step": "mfa enrol",
+  "status": "worked",
+  "detail": "status=200"
+ },
+ {
+  "step": "save goAML profile",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add officer",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add 2nd MLRO",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "operators listed with Rename",
+  "status": "info",
+  "detail": "ids=['1', '2', '3']"
+ },
+ {
+  "step": "txn 70000 AE",
+  "status": "info",
+  "detail": "200 {\"transaction_id\":1,\"triggered_rules\":[{\"rule_key\":\"large_cash\",\"severity\":\"high\"}]}"
+ },
+ {
+  "step": "txn 65000 AE",
+  "status": "info",
+  "detail": "200 {\"transaction_id\":2,\"triggered_rules\":[{\"rule_key\":\"large_cash\",\"severity\":\"high\"}]}"
+ },
+ {
+  "step": "txn 40000 IR",
+  "status": "info",
+  "detail": "200 {\"transaction_id\":3,\"triggered_rules\":[{\"rule_key\":\"high_risk_country\",\"severity\":\"medium\"}]}"
+ },
+ {
+  "step": "txn 9500 AE",
+  "status": "info",
+  "detail": "200 {\"transaction_id\":4,\"triggered_rules\":[]}"
+ },
+ {
+  "step": "txn 9400 AE",
+  "status": "info",
+  "detail": "200 {\"transaction_id\":5,\"triggered_rules\":[{\"rule_key\":\"structuring\",\"severity\":\"high\"}]}"
+ },
+ {
+  "step": "txn 9300 AE",
+  "status": "info",
+  "detail": "200 {\"transaction_id\":6,\"triggered_rules\":[]}"
+ },
+ {
+  "step": "open KYT alerts",
+  "status": "info",
+  "detail": "200 n=4 [{\"id\": 1, \"rule_key\": \"large_cash\", \"severity\": \"high\"}, {\"id\": 2, \"rule_key\": \"large_cash\", \"severity\": \"high\"}, {\"id\": 3, \"rule_key\": \"high_risk_country\", \"severity\": \"medium\"}, {\"id\": 4, \"rule_key\": \"structuring\", \"severity\": \"high\"}]"
+ },
+ {
+  "step": "officer true_positive, empty note",
+  "status": "info",
+  "detail": "200 {\"ok\":true}"
+ },
+ {
+  "step": "officer flips closed TP to FP",
+  "status": "info",
+  "detail": "200 {\"ok\":true}"
+ },
+ {
+  "step": "alert row after flip",
+  "status": "info",
+  "detail": "('false_positive', 'Customer sold a vehicle, receipt seen', 'Omar Officer')"
+ },
+ {
+  "step": "audit rows for alert dispositions",
+  "status": "info",
+  "detail": "2"
+ },
+ {
+  "step": "officer closes 2nd alert FP w/ 14-char filler note",
+  "status": "info",
+  "detail": "200 {\"ok\":true}"
+ },
+ {
+  "step": "invalid status",
+  "status": "info",
+  "detail": "400 {\"detail\":\"invalid disposition status: 'escalated'\"}"
+ },
+ {
+  "step": "any link from KYT alert to STR/report",
+  "status": "info",
+  "detail": "[]"
+ },
+ {
+  "step": "web KYT page",
+  "status": "info",
+  "detail": "404"
+ }
+]
