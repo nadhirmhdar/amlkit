@@ -1,0 +1,8 @@
+ NO datasets loaded                       summary={'screened': 1, 'alerts': 0, 'unscreenable': 0} open alerts=0
+ list loaded (name matches the customer)  summary={'screened': 1, 'alerts': 1, 'unscreenable': 0} open alerts=1
+ entities removed (shrunken/emptied list) summary={'screened': 1, 'alerts': 0, 'unscreenable': 0} open alerts=0
+last screening row for the customer: [(3, 0, 0, '[]')]
+== does a DECIDED alert survive the entity leaving the list? (loader.load() with a different list)
+ re-load the original entity              summary={'screened': 1, 'alerts': 1, 'unscreenable': 0} open alerts=1
+ alerts by status before: [('true_positive', 1)] | freeze_obligations: 0
+ alerts by status after loader.load() of a list without that entity: [] | freeze_obligations: 0
