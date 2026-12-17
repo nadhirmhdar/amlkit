@@ -37,7 +37,7 @@ FIXED on master since the last report: none.
 - **mlro-user over-rated again**, as on 12-16: both findings rated Medium come out as LOW-MEDIUM after adjudication.
 
 ## 4. Combined assessment
-1. Tier 1 is unchanged: FZ1 and the CS-27 look-back. Master has been frozen for 24 days, and 19 lead proposals are now HELD.
+1. Tier 1 is unchanged: FZ1 and the CS-27 look-back. Master has been frozen for 24 days. `scripts/proposals/` now holds 23 lead proposal files, all unlanded.
 2. The freshness cluster is next: DS1, ST1, SC1, RS1 (now including "no list loaded"), L-205, L-210/FG4 and SS2.
 3. Disposition integrity (F-1 and KY2/KY3) and the operator lifecycle (RA1, RA2, LV1, LV2) are cheap bundles.
 4. DC1 is the cheapest fix in the backlog: one audit call and one test.
