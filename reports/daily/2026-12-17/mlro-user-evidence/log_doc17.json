@@ -1,0 +1,117 @@
+[
+ {
+  "step": "register org",
+  "status": "worked",
+  "detail": "status=200 verify_link_on_page=True"
+ },
+ {
+  "step": "verify email",
+  "status": "info",
+  "detail": "status=303 loc=/mfa/setup"
+ },
+ {
+  "step": "mfa setup page",
+  "status": "info",
+  "detail": "status=200 loc=None"
+ },
+ {
+  "step": "mfa enrol",
+  "status": "worked",
+  "detail": "status=200"
+ },
+ {
+  "step": "save goAML profile",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add officer",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add 2nd MLRO",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "operators listed with Rename",
+  "status": "info",
+  "detail": "ids=['1', '2', '3']"
+ },
+ {
+  "step": "upload png as passport",
+  "status": "info",
+  "detail": "200 {\"document_id\":1,\"filename\":\"passport.png\",\"sha256\":\"497790947d4666760ce38f3c00e852c71fdb66cae849bae8e9ede352719e1581\",\"uploaded_at\":\"2026-12-17T01:35:25+00:00\""
+ },
+ {
+  "step": "same file uploaded twice",
+  "status": "info",
+  "detail": "200 dup_warning=False"
+ },
+ {
+  "step": "upload pdf trade_licence",
+  "status": "info",
+  "detail": "200 {\"document_id\":3,\"filename\":\"licence.pdf\",\"sha256\":\"5a838678058f6de375e8635b5f2fea47a4e5f07cb1a882a44b10f39abc6f34ff\",\"u"
+ },
+ {
+  "step": "upload docx",
+  "status": "info",
+  "detail": "400 {\"detail\":\"File type not allowed or unrecognized. Allowed types: PDF, PNG, JPEG. Upload failed for: licence.docx\"}"
+ },
+ {
+  "step": "pdf bytes named .png",
+  "status": "info",
+  "detail": "400 {\"detail\":\"File content does not match extension. Extension suggests image/png but content is application/pdf. Upload rejected: scan.png\"}"
+ },
+ {
+  "step": "arbitrary doc_type",
+  "status": "info",
+  "detail": "200 {\"document_id\":4,\"filename\":\"x.pdf\",\"sha256\":\"5a838678058f6de375e8635b5f2fea47a4e5f07cb1a882a44b10f39abc6f34ff\",\"uploade"
+ },
+ {
+  "step": "11 MB pdf",
+  "status": "info",
+  "detail": "413 {\"detail\":\"File is too large (maximum 10 MB).\"}"
+ },
+ {
+  "step": "list docs",
+  "status": "info",
+  "detail": "200 n=4 keys=['id', 'doc_type', 'filename', 'sha256', 'uploaded_at']"
+ },
+ {
+  "step": "download doc",
+  "status": "info",
+  "detail": "200 ct=application/octet-stream cd=attachment; filename*=UTF-8''passport.png nosniff=nosniff"
+ },
+ {
+  "step": "download audited?",
+  "status": "info",
+  "detail": "before=4 after=4"
+ },
+ {
+  "step": "web case file mentions documents",
+  "status": "info",
+  "detail": "200 Document Test low risk D-1 \u00b7 natural \u00b7 other Customer Profile Evidence pack Close relationship Exit reason Select a reason\u2026 Customer request Outside risk appetite STR/SAR filed CDD could not be comple"
+ },
+ {
+  "step": "document paths",
+  "status": "info",
+  "detail": "['/api/v1/customers/{customer_id}/documents', '/api/v1/customers/{customer_id}/documents/{doc_id}']"
+ },
+ {
+  "step": "other org web download",
+  "status": "info",
+  "detail": "404"
+ },
+ {
+  "step": "close customer",
+  "status": "info",
+  "detail": "200 {\"retention_until\":\"2036-12-17\",\"exit_date\":\"2026-12-17\",\"exit_reason\":\"str_filed\"}"
+ },
+ {
+  "step": "upload to closed customer",
+  "status": "info",
+  "detail": "200 {\"document_id\":5,\"filename\":\"late.png\",\"sha256\":\"497790947d4666760ce38f3c00e852c71fdb66cae849bae8e9ede352719e1581\",\"uplo"
+ }
+]
