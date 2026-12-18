@@ -1,0 +1,10 @@
+== tables with a foreign key to entities
+  entity_names.entity_id -> entities.id  ON DELETE CASCADE
+  name_tokens.entity_id -> entities.id  ON DELETE CASCADE
+  entity_identifiers.entity_id -> entities.id  ON DELETE CASCADE
+  alerts.entity_id -> entities.id  ON DELETE CASCADE
+== tables with a foreign key to alerts
+  alert_reviews.alert_id -> alerts.id  ON DELETE CASCADE
+  reports.alert_id -> alerts.id  ON DELETE SET NULL
+  freeze_obligations.alert_id -> alerts.id  ON DELETE SET NULL
+== triggers on alerts / entities: []
