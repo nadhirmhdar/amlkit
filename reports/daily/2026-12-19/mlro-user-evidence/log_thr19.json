@@ -1,0 +1,147 @@
+[
+ {
+  "step": "register org",
+  "status": "worked",
+  "detail": "status=200 verify_link_on_page=True"
+ },
+ {
+  "step": "verify email",
+  "status": "info",
+  "detail": "status=303 loc=/mfa/setup"
+ },
+ {
+  "step": "mfa setup page",
+  "status": "info",
+  "detail": "status=200 loc=None"
+ },
+ {
+  "step": "mfa enrol",
+  "status": "worked",
+  "detail": "status=200"
+ },
+ {
+  "step": "save goAML profile",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add officer",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add 2nd MLRO",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "operators listed with Rename",
+  "status": "info",
+  "detail": "ids=['1', '2', '3']"
+ },
+ {
+  "step": "officer sets threshold",
+  "status": "info",
+  "detail": "403"
+ },
+ {
+  "step": "mlro mfa",
+  "status": "info",
+  "detail": "200"
+ },
+ {
+  "step": "admin view",
+  "status": "info",
+  "detail": "200 threshold=None default=0.85"
+ },
+ {
+  "step": "set threshold 0.0",
+  "status": "info",
+  "detail": "400 {\"detail\":\"Threshold must be between 0.5 and 1.0.\"}"
+ },
+ {
+  "step": "set threshold 0.3",
+  "status": "info",
+  "detail": "400 {\"detail\":\"Threshold must be between 0.5 and 1.0.\"}"
+ },
+ {
+  "step": "set threshold 0.5",
+  "status": "info",
+  "detail": "200 {\"threshold\":0.5}"
+ },
+ {
+  "step": "set threshold 0.999",
+  "status": "info",
+  "detail": "200 {\"threshold\":0.999}"
+ },
+ {
+  "step": "set threshold 1.0",
+  "status": "info",
+  "detail": "200 {\"threshold\":1.0}"
+ },
+ {
+  "step": "set threshold 1.5",
+  "status": "info",
+  "detail": "400 {\"detail\":\"Threshold must be between 0.5 and 1.0.\"}"
+ },
+ {
+  "step": "set threshold -1",
+  "status": "info",
+  "detail": "400 {\"detail\":\"Threshold must be between 0.5 and 1.0.\"}"
+ },
+ {
+  "step": "screen near-miss name at threshold 1.0",
+  "status": "info",
+  "detail": "200 {\"query\":\"Mohammed Ali Al-Rashid\",\"clear\":true,\"unscreenable\":false,\"candidates\":1,\"threshold\":1.0,\"low_confidence\":false,\"hits\":[]}"
+ },
+ {
+  "step": "reset to default",
+  "status": "info",
+  "detail": "200 {\"threshold\":null}"
+ },
+ {
+  "step": "audit rows for threshold",
+  "status": "info",
+  "detail": "[('org.threshold_set', 4)]"
+ },
+ {
+  "step": "threshold audit details",
+  "status": "info",
+  "detail": "[('{\"threshold\": 0.5}',), ('{\"threshold\": 0.999}',), ('{\"threshold\": 1.0}',), ('{\"threshold\": 1.0}',)]"
+ },
+ {
+  "step": "reset weak pw",
+  "status": "info",
+  "detail": "400 {\"detail\":\"Password must be at least 10 characters long\"}"
+ },
+ {
+  "step": "MLRO resets officer pw",
+  "status": "info",
+  "detail": "200"
+ },
+ {
+  "step": "officer's old mobile token after reset",
+  "status": "info",
+  "detail": "401"
+ },
+ {
+  "step": "old pw login",
+  "status": "info",
+  "detail": "200 None"
+ },
+ {
+  "step": "new pw login (known to MLRO)",
+  "status": "info",
+  "detail": "200"
+ },
+ {
+  "step": "MLRO sets officer pw to the MLRO's own pw",
+  "status": "info",
+  "detail": "200"
+ },
+ {
+  "step": "reset audit row",
+  "status": "info",
+  "detail": "('operator.password_reset', None)"
+ }
+]
