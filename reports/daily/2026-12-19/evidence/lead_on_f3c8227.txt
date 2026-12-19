@@ -1,0 +1,4 @@
+exit0_count=26 of 26
+ (could not seed freeze_obligations: IntegrityError: FOREIGN KEY constraint failed)
+before : {'alerts': 1, 'alert_reviews': 1, 'freeze_obligations': 0, 'reports': 1, 'audit_log': 4} {'reports': [(1, 1)]}
+after  : {'alerts': 0, 'alert_reviews': 0, 'freeze_obligations': 0, 'reports': 1, 'audit_log': 5} {'reports': [(1, None)]}
