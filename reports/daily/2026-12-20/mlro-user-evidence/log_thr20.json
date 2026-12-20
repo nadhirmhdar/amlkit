@@ -1,0 +1,92 @@
+[
+ {
+  "step": "register org",
+  "status": "worked",
+  "detail": "status=200 verify_link_on_page=True"
+ },
+ {
+  "step": "verify email",
+  "status": "info",
+  "detail": "status=303 loc=/mfa/setup"
+ },
+ {
+  "step": "mfa setup page",
+  "status": "info",
+  "detail": "status=200 loc=None"
+ },
+ {
+  "step": "mfa enrol",
+  "status": "worked",
+  "detail": "status=200"
+ },
+ {
+  "step": "save goAML profile",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add officer",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add 2nd MLRO",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "operators listed with Rename",
+  "status": "info",
+  "detail": "ids=['1', '2', '3']"
+ },
+ {
+  "step": "web: set threshold 1.0",
+  "status": "info",
+  "detail": "303 ['Alert threshold set to 1.0.']"
+ },
+ {
+  "step": "admin page shows non-default warning?",
+  "status": "info",
+  "detail": "['default', '1.0']"
+ },
+ {
+  "step": "dashboard mentions threshold",
+  "status": "info",
+  "detail": "False"
+ },
+ {
+  "step": "alerts at 1.0 for near-miss name",
+  "status": "info",
+  "detail": "[]"
+ },
+ {
+  "step": "customer row",
+  "status": "info",
+  "detail": "(1, None)"
+ },
+ {
+  "step": "web: reset threshold",
+  "status": "info",
+  "detail": "303 ['Threshold reset to the engine default (0.85).']"
+ },
+ {
+  "step": "audit rows after web reset",
+  "status": "info",
+  "detail": "[('org.threshold_set', '{\"threshold\": 1.0}')]"
+ },
+ {
+  "step": "alerts right after restoring default (no rescreen)",
+  "status": "info",
+  "detail": "[]"
+ },
+ {
+  "step": "manual rescreen at default",
+  "status": "info",
+  "detail": "303 ['Re-screened 1 name(s) across customers and related parties. 1 new alert(s) raised \u2014 check Alerts.']"
+ },
+ {
+  "step": "alerts after manual rescreen",
+  "status": "info",
+  "detail": "[1]"
+ }
+]
