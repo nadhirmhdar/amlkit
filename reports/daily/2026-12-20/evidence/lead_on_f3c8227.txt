@@ -1,0 +1,36 @@
+master=f3c8227121fbec1d4c3860c63b4a383a4656f975 date=2026-12-20T03:37:29Z
+0 repro_lead/ai1_ai2_narrative_notes_no_audit_2026_12_13.py
+0 repro_lead/bo1_invoice_events_unordered_2026_12_08.py
+0 repro_lead/cal_compliance_calendar_2026_12_10.py
+0 repro_lead/ch1_changelog_stale_vs_screening_merges_2026_12_04.py
+0 repro_lead/co2_console_privacy_disclosure_2026_12_09.py
+0 repro_lead/dc1_dc4_document_download_unaudited_2026_12_17.py
+0 repro_lead/ds1_partial_stale_gate_2026_11_27.py
+0 repro_lead/ed3_ed5_no_identity_correction_2026_12_08.py
+0 repro_lead/f1_disposition_race_2026_11_24.py
+0 repro_lead/f2_onboard_commit_before_screen_2026_11_25.py
+0 repro_lead/fg2_load_shrink_guard_2026_12_12.py
+0 repro_lead/fg3_refresh_cascades_alert_records_2026_12_14.py
+0 repro_lead/fz1_escalated_no_freeze_2026_12_11.py
+0 repro_lead/ky2_kyt_alert_redisposition_2026_12_16.py
+0 repro_lead/nt1_country_mismatch_silences_exact_name_dob_2026_12_05.py
+0 repro_lead/po1_po6_policy_versioning_2026_12_06.py
+0 repro_lead/ra1_reactivation_restores_old_password_2026_12_15.py
+0 repro_lead/rs1_rescreen_on_stale_lists_2026_11_29.py
+0 repro_lead/rt4_csv_no_retention_2026_11_30.py
+0 repro_lead/rx1_future_txn_mobile_http_2026_12_01.py
+0 repro_lead/rx1_kyt_future_date_evades_structuring_2026_12_02.py
+0 repro_lead/sg2_signature_row_mutable_2026_12_18.py
+0 repro_lead/st1_adhoc_screen_on_stale_lists_2026_11_26.py
+0 repro_lead/th1_th2_threshold_ceiling_and_audit_2026_12_19.py
+0 repro_lead/th7_rescreen_ignores_org_threshold_2026_12_20.py
+0 repro_lead/ul1_unlock_page_indexable_token_2026_12_03.py
+0 repro_lead/ve1_verify_email_get_consumes_token_2026_12_05.py
+exit0_count=27 of 27
+--- th7 output
+A screenings.threshold recorded for the list_update rescreen=0.85
+A org_threshold=0.75 score=0.800 alerts_at_onboard=0 rescreen={'screened': 1, 'alerts': 0, 'unscreenable': 0} alerts_after_rescreen=0
+A control rescreen_all(threshold=0.75) -> {'screened': 1, 'alerts': 1, 'unscreenable': 0} alerts=1
+B org_threshold=1.0 score=0.900 alerts_at_onboard=0 rescreen={'screened': 1, 'alerts': 1, 'unscreenable': 0} alerts_after_rescreen=1
+A_stricter_threshold_ignored=True B_weaker_threshold_ignored=True
+exit=0
