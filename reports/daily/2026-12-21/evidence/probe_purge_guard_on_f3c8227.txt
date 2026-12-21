@@ -1,0 +1,4 @@
+open alerts for the customer: 1
+ open alert present                           purged(dry)=0 skipped=[(1, ['open_alert'])]
+open alerts after the list drops the entity: 0
+ after the alert was cascade-deleted          purged(dry)=1 skipped=[]
