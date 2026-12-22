@@ -12,3 +12,5 @@
 ## RS1 (added 2026-12-17): rescreen summary hides empty coverage
 `admin_rescreen` reports "Re-screened N name(s)" even when no list is loaded; the stored screening row has `datasets_used='[]'`. Add the same coverage warning as SC1 to the rescreen message and refuse (or warn loudly) when no mandatory dataset contributed.
 Cascade map (2026-12-18): deleting an entity cascades to `alerts`, and deleting an alert cascades to `alert_reviews` (the four-eyes review trail); `reports.alert_id` and `freeze_obligations.alert_id` are set NULL (the rows survive but lose their link to the alert). Any FG4 fix should also protect `alert_reviews`.
+## FG5 (added 2026-12-22): the refresh audit hides what was deleted
+`loader.load()` writes one `dataset.refresh` audit row with `org_id=None` and only `{entities, names, licence}`. Add `removed` (count and source ids, capped) and, per affected org, an org-scoped audit row `alert.entity_delisted` with the alert ids/status that the removal affects (or, with the FG4 fix, that were marked delisted), plus a notification to the MLRO when any decided or open alert is affected.
