@@ -1,0 +1,92 @@
+[
+ {
+  "step": "register org",
+  "status": "worked",
+  "detail": "status=200 verify_link_on_page=True"
+ },
+ {
+  "step": "verify email",
+  "status": "info",
+  "detail": "status=303 loc=/mfa/setup"
+ },
+ {
+  "step": "mfa setup page",
+  "status": "info",
+  "detail": "status=200 loc=None"
+ },
+ {
+  "step": "mfa enrol",
+  "status": "worked",
+  "detail": "status=200"
+ },
+ {
+  "step": "save goAML profile",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add officer",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add 2nd MLRO",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "operators listed with Rename",
+  "status": "info",
+  "detail": "ids=['1', '2', '3']"
+ },
+ {
+  "step": "attacker attempt 1",
+  "status": "info",
+  "detail": "200 loc=None page=['incorrect']"
+ },
+ {
+  "step": "attacker attempt 7",
+  "status": "info",
+  "detail": "200 loc=None page=['incorrect']"
+ },
+ {
+  "step": "attacker attempt 8",
+  "status": "info",
+  "detail": "200 loc=None page=['locked', 'too many', 'unlock']"
+ },
+ {
+  "step": "attacker attempt 9",
+  "status": "info",
+  "detail": "200 loc=None page=['incorrect']"
+ },
+ {
+  "step": "attacker attempt 10",
+  "status": "info",
+  "detail": "200 loc=None page=['incorrect']"
+ },
+ {
+  "step": "operator row",
+  "status": "info",
+  "detail": "(8, '2026-12-24T01:50:31+00:00')"
+ },
+ {
+  "step": "real MLRO, correct password, during lock",
+  "status": "info",
+  "detail": "200 loc=None words=['incorrect']"
+ },
+ {
+  "step": "auth events (last 3)",
+  "status": "info",
+  "detail": "None"
+ },
+ {
+  "step": "audit rows about lock/login",
+  "status": "info",
+  "detail": "[('operator.unlock_mailed', 'operator'), ('operator.login', 'operator')]"
+ },
+ {
+  "step": "unlock tokens issued",
+  "status": "info",
+  "detail": "1"
+ }
+]
