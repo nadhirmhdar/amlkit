@@ -1,0 +1,117 @@
+[
+ {
+  "step": "register org",
+  "status": "worked",
+  "detail": "status=200 verify_link_on_page=True"
+ },
+ {
+  "step": "verify email",
+  "status": "info",
+  "detail": "status=303 loc=/mfa/setup"
+ },
+ {
+  "step": "mfa setup page",
+  "status": "info",
+  "detail": "status=200 loc=None"
+ },
+ {
+  "step": "mfa enrol",
+  "status": "worked",
+  "detail": "status=200"
+ },
+ {
+  "step": "save goAML profile",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add officer",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add 2nd MLRO",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "operators listed with Rename",
+  "status": "info",
+  "detail": "ids=['1', '2', '3']"
+ },
+ {
+  "step": "officer login",
+  "status": "info",
+  "detail": "303"
+ },
+ {
+  "step": "officer submits feedback with customer PII",
+  "status": "info",
+  "detail": "200 {\"success\":true,\"message\":\"Thank you for your feedback!\"}"
+ },
+ {
+  "step": "script in message",
+  "status": "info",
+  "detail": "200"
+ },
+ {
+  "step": "script in page field",
+  "status": "info",
+  "detail": "200"
+ },
+ {
+  "step": "5001 chars",
+  "status": "info",
+  "detail": "400 {\"error\":\"Feedback is too long (maximum 5000 characters).\"}"
+ },
+ {
+  "step": "formula message",
+  "status": "info",
+  "detail": "200"
+ },
+ {
+  "step": "officer opens /admin/feedback",
+  "status": "info",
+  "detail": "303 /"
+ },
+ {
+  "step": "officer exports feedback",
+  "status": "info",
+  "detail": "403"
+ },
+ {
+  "step": "MLRO view: raw script tag present unescaped",
+  "status": "info",
+  "detail": "200 raw_script=False raw_img=False raw_page_script=False escaped=True"
+ },
+ {
+  "step": "MLRO view shows author and page",
+  "status": "info",
+  "detail": "(True, True)"
+ },
+ {
+  "step": "PII visible in view",
+  "status": "info",
+  "detail": "(True, True)"
+ },
+ {
+  "step": "export PII redacted?",
+  "status": "info",
+  "detail": "200 eid_in_csv=True passport_in_csv=True formula_escaped=True"
+ },
+ {
+  "step": "other org sees feedback",
+  "status": "info",
+  "detail": "200 leak=False"
+ },
+ {
+  "step": "anonymous submit",
+  "status": "info",
+  "detail": "401"
+ },
+ {
+  "step": "audit detail",
+  "status": "info",
+  "detail": "{\"page\": \"/x\"}"
+ }
+]
