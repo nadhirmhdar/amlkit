@@ -1,0 +1,152 @@
+[
+ {
+  "step": "register org",
+  "status": "worked",
+  "detail": "status=200 verify_link_on_page=True"
+ },
+ {
+  "step": "verify email",
+  "status": "info",
+  "detail": "status=303 loc=/mfa/setup"
+ },
+ {
+  "step": "mfa setup page",
+  "status": "info",
+  "detail": "status=200 loc=None"
+ },
+ {
+  "step": "mfa enrol",
+  "status": "worked",
+  "detail": "status=200"
+ },
+ {
+  "step": "save goAML profile",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add officer",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "add 2nd MLRO",
+  "status": "info",
+  "detail": "303 {}"
+ },
+ {
+  "step": "operators listed with Rename",
+  "status": "info",
+  "detail": "ids=['1', '2', '3']"
+ },
+ {
+  "step": "legal customer",
+  "status": "info",
+  "detail": "303 /customers/1 ['Onboarded. Risk rating: high.']"
+ },
+ {
+  "step": "clean 30%",
+  "status": "info",
+  "detail": "['Beneficial owner added and screened clear.']"
+ },
+ {
+  "step": "sanctioned UBO 10% (below 25%)",
+  "status": "info",
+  "detail": "['Beneficial owner added. MATCH FOUND - review alerts.']"
+ },
+ {
+  "step": "alerts after sanctioned UBO",
+  "status": "info",
+  "detail": "open=[1] row=[('Sara Clean', 30.0, 1), ('Mohammed Ali Hassan Al-Rashid', 10.0, 0)]"
+ },
+ {
+  "step": "total over 100 (30+10+70)",
+  "status": "info",
+  "detail": "['UBO ownership: Total UBO ownership would be 110% (cannot exceed 100%)']"
+ },
+ {
+  "step": "negative pct",
+  "status": "info",
+  "detail": "['UBO ownership: ownership percentage must be between 0 and 100, got -5']"
+ },
+ {
+  "step": "non-numeric pct",
+  "status": "info",
+  "detail": "['UBO ownership: ownership percentage must be a number, got &#39;abc&#39;']"
+ },
+ {
+  "step": "blank pct, senior official",
+  "status": "info",
+  "detail": "['Beneficial owner added and screened clear.']"
+ },
+ {
+  "step": "blank pct, ownership",
+  "status": "info",
+  "detail": "['Beneficial owner added and screened clear.']"
+ },
+ {
+  "step": "same name twice",
+  "status": "info",
+  "detail": "['Beneficial owner added and screened clear.']"
+ },
+ {
+  "step": "bad control type",
+  "status": "info",
+  "detail": "['Beneficial owner added and screened clear.']"
+ },
+ {
+  "step": "arabic-only sanctioned name",
+  "status": "info",
+  "detail": "['Beneficial owner added. MATCH FOUND - review alerts.']"
+ },
+ {
+  "step": "alerts after all",
+  "status": "info",
+  "detail": "open=[1, 2]"
+ },
+ {
+  "step": "other org adds UBO to our customer",
+  "status": "info",
+  "detail": "['Customer 1 not found.']"
+ },
+ {
+  "step": "anonymous",
+  "status": "info",
+  "detail": "303 /login"
+ },
+ {
+  "step": "officer adds UBO (no review)",
+  "status": "info",
+  "detail": "['Beneficial owner added and screened clear.']"
+ },
+ {
+  "step": "ubo edit route",
+  "status": "info",
+  "detail": "404"
+ },
+ {
+  "step": "ubo delete route",
+  "status": "info",
+  "detail": "404"
+ },
+ {
+  "step": "ubo remove route",
+  "status": "info",
+  "detail": "404"
+ },
+ {
+  "step": "customer page shows UBOs",
+  "status": "info",
+  "detail": "['Sara Clean', 'Al-Rashid', 'Senior Person']"
+ },
+ {
+  "step": "risk after UBOs",
+  "status": "info",
+  "detail": "('high', 50.0)"
+ },
+ {
+  "step": "audit ubo rows",
+  "status": "info",
+  "detail": "[[\"ubo.add\", \"{\\\"person\\\": \\\"Sara Clean\\\", \\\"pct\\\": 30.0, \\\"is_ubo\\\": true, \\\"is_nominee\\\": false}\"], [\"ubo.add\", \"{\\\"person\\\": \\\"Mohammed Ali Hassan Al-Rashid\\\", \\\"pct\\\": 10.0, \\\"is_ubo\\\": false, \\\"is_nominee\\\": false}\"], [\"ubo.add\", \"{\\\"person\\\": \\\"Senior Person\\\", \\\"pct\\\": null, \\\"is_ubo\\\": true, \\\"is_nominee\\\": false}\"], [\"ubo.add\", \"{\\\"person\\\": \\\"Blank Pct\\\", \\\"pct\\\": null, \\\"is_ubo\\\": false, \\\"is_nominee\\\": false}\"], [\"ubo.add\", \"{\\\"person\\\": \\\"Sara Clean\\\", \\\"pct\\\": 5.0, \\\"is_ubo\\\": false, \\\"is_nominee\\\": false}\"], [\"ubo.add\", \"{\\\"person\\\": \\\"Odd Control\\\", \\\"pct\\\": 5.0, \\\"is_ubo\\\": false, \\\"is_nominee\\\": false}\"], [\"ubo.add\", \"{\\\"person\\\": \\\"\\u0627\\u062d\\u0645\\u062f \\u0639\\u0628\\u06"
+ }
+]
